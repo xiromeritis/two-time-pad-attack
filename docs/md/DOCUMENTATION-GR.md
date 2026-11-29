@@ -11,18 +11,18 @@
    - [3ου byte τύπων a και c](#3rd-byte-a-xor-c)
    - [4ου byte τύπων b και c](#4th-byte-b-xor-c)
    - [4ου byte τύπων a και c](#4th-byte-a-xor-c)
-5. [Initialization Vector 1 (IV1)](#iv1)
-   - [1. Υπολογισμός c(IV1) και c'(IV1)](#iv1-c)
-   - [2. Εύρεση του m2(IV1) (byte-προς-byte)](#iv1-m2)
-   - [3. Ανάκτηση PRS(IV1) & αποκρυπτογράφηση των m1(IV1), m3(IV1)](#iv1-prs)
-6. [Initialization Vector 2 (IV2)](#iv2)
-   - [1. Υπολογισμός c(IV2) και c'(IV2)](#iv2-c)
-   - [2. Εύρεση του m2(IV2) (byte-προς-byte)](#iv2-m2)
-   - [3. Ανάκτηση PRS(IV2) & αποκρυπτογράφηση των m1(IV2), m3(IV2)](#iv2-prs)
-7. [Initialization Vector 3 (IV3)](#iv3)
-   - [1. Υπολογισμός c(IV3) και c'(IV3)](#iv3-c)
-   - [2. Εύρεση του m2(IV3) (byte-προς-byte)](#iv3-m2)
-   - [3. Ανάκτηση PRS(IV3) & αποκρυπτογράφηση των m1(IV3), m3(IV3)](#iv3-prs)
+5. [Initialization Vector 1](#iv1)
+   - [1. Υπολογισμός c και c'](#iv1-c)
+   - [2. Εύρεση 2ου plaintext (byte-προς-byte)](#iv1-m2)
+   - [3. Ανάκτηση PRS & αποκρυπτογράφηση του 1ου και του 3ου plaintext](#iv1-prs)
+6. [Initialization Vector 2](#iv2)
+   - [1. Υπολογισμός c και c'](#iv2-c)
+   - [2. Εύρεση 2ου plaintext (byte-προς-byte)](#iv2-m2)
+   - [3. Ανάκτηση PRS & αποκρυπτογράφηση του 1ου και του 3ου plaintext](#iv2-prs)
+7. [Initialization Vector 3](#iv3)
+   - [1. Υπολογισμός c και c'](#iv3-c)
+   - [2. Εύρεση του 2ου plaintext (byte-προς-byte)](#iv3-m2)
+   - [3. Ανάκτηση PRS & αποκρυπτογράφηση του 1ου και του 3ου plaintext](#iv3-prs)
 8. [Συνοπτικά αποτελέσματα & αποκάλυψη του μυστικού μηνύματος](#secret-message)
 
 <a id="data"></a>
@@ -45,10 +45,10 @@
 
 - $c_j^{(IV_i)}[byte]$: $byte$ χαρακτήρας $j$-οστού ciphertext στον $i$ Initialization Vector ($IV$)
 - $m_j^{(IV_i)}[byte]$: $byte$ χαρακτήρας $j$-οστού plaintext στον $i$ Initialization Vector ($IV$)
-- $PRS^{(IV_i)}[byte]$: $byte$ χαρακτήρας ψευδοτυχαίας ακολουθίας (Pseudo Random Sequence - PRS) στον $i$ Initialization Vector ( $IV$ )
+- $PRS^{(IV_i)}[byte]$: $byte$ χαρακτήρας ψευδοτυχαίας ακολουθίας (Pseudo Random Sequence - PRS) στον $i$ Initialization Vector ($IV$)
 
 $$
-i, j \in \{ 1, 2, 3 \}, \quad byte \in \{ 1, 2, 3, 4 \}
+i, j \in \lbrace 1, 2, 3 \rbrace, \quad byte \in \lbrace 1, 2, 3, 4 \rbrace
 $$
 
 <a id="conversions"></a>
@@ -78,7 +78,7 @@ $$
 \binom{n_{\text{πιθανών χαρακτήρων στο byte}}}{\text{είσοδοι}_{\oplus}} = \frac{n_{\text{πιθανών χαρακτήρων στο byte}}!}{\text{είσοδοι}_{\oplus}!(n_{\text{πιθανών χαρακτήρων στο byte}} - \text{είσοδοι}_{\oplus})!} = \frac{3!}{2!(3-2)!} = \frac{1 \cdot 2 \cdot 3}{1 \cdot 2 \cdot 1!} = \frac{6}{2} = 3
 $$
 
-Αν η έξοδος ενός συνδυασμού ταυτίζεται με το $c^{(IV_i)}[1]$ ή το $c'^{(IV_i)}[1]$, θα καταφέρουμε να προσδιορίσουμε τον συνδυασμό των τύπων των αντίστοιχων μηνυμάτων $m_j^{(IV_i)}, \; i,j \in \{ 1, 2, 3 \}$.
+Αν η έξοδος ενός συνδυασμού ταυτίζεται με το $c^{(IV_i)}[1]$ ή το $c'^{(IV_i)}[1]$, θα καταφέρουμε να προσδιορίσουμε τον συνδυασμό των τύπων των αντίστοιχων μηνυμάτων $m_j^{(IV_i)}, \; i,j \in \lbrace 1, 2, 3 \rbrace$.
 > Είναι βέλτιστο για τον προσδιορισμό τύπων μηνυμάτων η εύρεση των συνδυασμών μεταξύ $1^{ων}$ bytes, διότι είναι μοναδικά σε κάθε τύπο.
 
 | Ζεύγος $_{a[1], b[1]}$ | $a[1] \oplus b[1]$ | Πύλη |
@@ -266,7 +266,7 @@ $$
 ---
 
 <a id="iv1"></a>
-## *Initialization Vector 1 ( $IV_1$ )*
+## *Initialization Vector 1*
 
 <a id="iv1-c"></a>
 ### 1. Υπολογισμός $c^{(IV_1)}$ και $c'^{(IV_1)}$
@@ -305,28 +305,28 @@ $$
 > [(*Διαφάνειες 24, 26 & 27*)](docs/pdf/Presentation_cryptanalys_hua.pdf)
 
 $$
-c^{(IV_1)}[1] = (00000111)_b = b[1] \oplus c[1] \implies \{m_1^{(IV_1)}, m_2^{(IV_1)}\} = \{b, c\}
+c^{(IV_1)}[1] = (00000111)_b = b[1] \oplus c[1] \implies \lbrace m_1^{(IV_1)}, m_2^{(IV_1)} \rbrace = \lbrace b, c \rbrace
 $$
 
 $$
-c'^{(IV_1)}[1] = (00000110)_b = a[1] \oplus c[1] \implies \{m_3^{(IV_1)}, m_2^{(IV_1)}\} = \{a, c\}
+c'^{(IV_1)}[1] = (00000110)_b = a[1] \oplus c[1] \implies \lbrace m_3^{(IV_1)}, m_2^{(IV_1)} \rbrace = \lbrace a, c \rbrace
 $$
 
 $$
 \begin{cases}
-    \{m_1^{(IV_1)}, m_2^{(IV_1)}\} \cap \{m_3^{(IV_1)}, m_2^{(IV_1)}\} = \{ m_2^{(IV_1)} \} \\
-    \{b, c\} \cap \{a, c\} = \{ c \}
+    \lbrace m_1^{(IV_1)}, m_2^{(IV_1)} \rbrace \cap \lbrace m_3^{(IV_1)}, m_2^{(IV_1)} \rbrace = \lbrace m_2^{(IV_1)} \rbrace \\
+    \lbrace b, c \rbrace \cap \lbrace a, c \rbrace = \lbrace c \rbrace
 \end{cases}
 \implies
-    \{ m_2^{(IV_1)} \} = \{ c \} \implies m_2^{(IV_1)} = c
+    \lbrace m_2^{(IV_1)} \rbrace = \lbrace c \rbrace \implies m_2^{(IV_1)} = c
 $$
 
 $$
-\{m_1^{(IV_1)}, m_2^{(IV_1)}\} = \{b, c\} \overset{- \{c\}}{\implies} \{m_1^{(IV_1)}, m_2^{(IV_1)}\} - \{c\} = \{b, c\} - \{c\} \overset{m_2^{(IV_1)} = c}{\implies} \{m_1^{(IV_1)}, c\} - \{c\} = \{b, c\} - \{c\} \implies m_1^{(IV_1)} = b
+\lbrace m_1^{(IV_1)}, m_2^{(IV_1)} \rbrace = \lbrace b, c \rbrace \overset{- \lbrace c \rbrace}{\implies} \lbrace m_1^{(IV_1)}, m_2^{(IV_1)} \rbrace - \lbrace c \rbrace = \lbrace b, c \rbrace - \lbrace c \rbrace \overset{m_2^{(IV_1)} = c}{\implies} \lbrace m_1^{(IV_1)}, c \rbrace - \lbrace c \rbrace = \lbrace b, c \rbrace - \lbrace c \rbrace \implies m_1^{(IV_1)} = b
 $$
 
 $$
-\{m_3^{(IV_1)}, m_2^{(IV_1)}\} = \{a, c\} \overset{- \{c\}}{\implies} \{m_3^{(IV_1)}, m_2^{(IV_1)}\} - \{c\} = \{a, c\} - \{c\} \overset{m_2^{(IV_1)} = c}{\implies} \{m_3^{(IV_1)}, c\} - \{c\} = \{a, c\} - \{c\} \implies m_3^{(IV_1)} = a
+\lbrace m_3^{(IV_1)}, m_2^{(IV_1)} \rbrace = \lbrace a, c \rbrace \overset{- \lbrace c \rbrace}{\implies} \lbrace m_3^{(IV_1)}, m_2^{(IV_1)} \rbrace - \lbrace c \rbrace = \lbrace a, c \rbrace - \lbrace c \rbrace \overset{m_2^{(IV_1)} = c}{\implies} \lbrace m_3^{(IV_1)}, c \rbrace - \lbrace c \rbrace = \lbrace a, c \rbrace - \lbrace c \rbrace \implies m_3^{(IV_1)} = a
 $$
 
 Συνεπώς, $m_2^{(IV_1)}[1] = c[1] = \text{'1'}$
@@ -334,10 +334,10 @@ $$
 Για $byte = 2$: $c^{(IV_1)}[2] = (00000000)_b$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_1^{(IV_1)}[2] = m_2^{(IV_1)}[2]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $b$ και $c$ στο $2^ο$ byte είναι:
 
 $$
-b[2] \cap c[2] = \{\text{'1'}, \text{'3'}\} \cap \{\text{'1'}, \text{'9'}\} = \{\text{'1'}\}
+b[2] \cap c[2] = \lbrace \text{'1'}, \text{'3'} \rbrace \cap \lbrace \text{'1'}, \text{'9'} \rbrace = \lbrace \text{'1'} \rbrace
 $$
 
-Συνεπώς, $m_2^{(IV_1)}[2] \in b[2] \cap c[2] = \{\text{'1'}\} \implies m_2^{(IV_1)}[2] = \text{'1'}$
+Συνεπώς, $m_2^{(IV_1)}[2] \in b[2] \cap c[2] = \lbrace \text{'1'} \rbrace \implies m_2^{(IV_1)}[2] = \text{'1'}$
 
 Για $byte = 3$ και με βάση τα [πιθανά ζεύγη τύπων a και c στο 3ο byte](#3rd-byte-a-xor-c):
 
@@ -369,7 +369,7 @@ $$
     m_2^{(IV_1)}[4] = c_1[4] \implies m_2^{(IV_1)}[4] = \text{':'}
 $$
 
-Αφού έχουμε βρει τους χαρακτήρες του $m_2^{(IV_1)}[byte], \; \forall byte \in \{ 1, 2, 3, 4 \}$, συνενώνοντάς τους προκύπτει το πλήρες plaintext μήνυμα $m_2^{(IV_1)}$:
+Αφού έχουμε βρει τους χαρακτήρες του $m_2^{(IV_1)}[byte], \; \forall byte \in \lbrace 1, 2, 3, 4 \rbrace$, συνενώνοντάς τους προκύπτει το πλήρες plaintext μήνυμα $m_2^{(IV_1)}$:
 
 $$
 m_2^{(IV_1)} = m_2^{(IV_1)}[1] \parallel m_2^{(IV_1)}[2] \parallel m_2^{(IV_1)}[3] \parallel m_2^{(IV_1)}[4] = \text{'1'} \parallel \text{'1'} \parallel \text{'9'} \parallel \text{':'} = \text{"119:"}
@@ -395,7 +395,7 @@ c_j^{(IV_i)} = m_j^{(IV_i)} \oplus PRS^{(IV_i)} \implies
 $$
 
 $$
-\forall i, j \in \{ 1, 2, 3 \}
+\forall i, j \in \lbrace 1, 2, 3 \rbrace
 $$
 
 > [*Διαφάνεια 21*](docs/pdf/Presentation_cryptanalys_hua.pdf)
@@ -455,7 +455,7 @@ $$
 ---
 
 <a id="iv2"></a>
-## *Initialization Vector 2 ( $IV_2$ )*
+## *Initialization Vector 2*
 
 <a id="iv2-c"></a>
 ### 1. Υπολογισμός $c^{(IV_2)}$ και $c'^{(IV_2)}$
@@ -494,28 +494,28 @@ $$
 > [(*Διαφάνειες 24, 26 & 27*)](docs/pdf/Presentation_cryptanalys_hua.pdf)
 
 $$
-c^{(IV_2)}[1] = (00000110)_b = a[1] \oplus c[1] \implies \{m_1^{(IV_2)}, m_2^{(IV_2)}\} = \{a, c\}
+c^{(IV_2)}[1] = (00000110)_b = a[1] \oplus c[1] \implies \lbrace m_1^{(IV_2)}, m_2^{(IV_2)} \rbrace = \lbrace a, c \rbrace
 $$
 
 $$
-c'^{(IV_2)}[1] = (00000111)_b = b[1] \oplus c[1] \implies \{m_3^{(IV_2)}, m_2^{(IV_2)}\} = \{b, c\}
+c'^{(IV_2)}[1] = (00000111)_b = b[1] \oplus c[1] \implies \lbrace m_3^{(IV_2)}, m_2^{(IV_2)} \rbrace = \lbrace b, c \rbrace
 $$
 
 $$
 \begin{cases}
-\{m_1^{(IV_2)}, m_2^{(IV_2)}\} \cap \{m_3^{(IV_2)}, m_2^{(IV_2)}\} = \{ m_2^{(IV_2)} \} \\
-\{a, c\} \cap \{b, c\} = \{ c \}
+\lbrace m_1^{(IV_2)}, m_2^{(IV_2)} \rbrace \cap \lbrace m_3^{(IV_2)}, m_2^{(IV_2)} \rbrace = \lbrace m_2^{(IV_2)} \rbrace \\
+\lbrace a, c \rbrace \cap \lbrace b, c \rbrace = \lbrace c \rbrace
 \end{cases}
 \implies
-\{ m_2^{(IV_2)} \} = \{ c \} \implies m_2^{(IV_2)} = c
+\lbrace m_2^{(IV_2)} \rbrace = \lbrace c \rbrace \implies m_2^{(IV_2)} = c
 $$
 
 $$
-\{m_1^{(IV_2)}, m_2^{(IV_2)}\} = \{a, c\} \overset{- \{c\}}{\implies} \{m_1^{(IV_2)}, m_2^{(IV_2)}\} - \{c\} = \{a, c\} - \{c\} \overset{m_2^{(IV_2)} = c}{\implies} \{m_1^{(IV_2)}, c\} - \{c\} = \{a, c\} - \{c\} \implies m_1^{(IV_2)} = a
+\lbrace m_1^{(IV_2)}, m_2^{(IV_2)} \rbrace = \lbrace a, c \rbrace \overset{- \lbrace c \rbrace}{\implies} \lbrace m_1^{(IV_2)}, m_2^{(IV_2)} \rbrace - \lbrace c \rbrace = \lbrace a, c \rbrace - \lbrace c \rbrace \overset{m_2^{(IV_2)} = c}{\implies} \lbrace m_1^{(IV_2)}, c \rbrace - \lbrace c \rbrace = \lbrace a, c \rbrace - \lbrace c \rbrace \implies m_1^{(IV_2)} = a
 $$
 
 $$
-\{m_3^{(IV_2)}, m_2^{(IV_2)}\} = \{b, c\} \overset{- \{c\}}{\implies} \{m_3^{(IV_2)}, m_2^{(IV_2)}\} - \{c\} = \{b, c\} - \{c\} \overset{m_2^{(IV_2)} = c}{\implies} \{m_3^{(IV_2)}, c\} - \{c\} = \{b, c\} - \{c\} \implies m_3^{(IV_2)} = b
+\lbrace m_3^{(IV_2)}, m_2^{(IV_2)} \rbrace = \lbrace b, c \rbrace \overset{- \lbrace c \rbrace}{\implies} \lbrace m_3^{(IV_2)}, m_2^{(IV_2)} \rbrace - \lbrace c \rbrace = \lbrace b, c \rbrace - \lbrace c \rbrace \overset{m_2^{(IV_2)} = c}{\implies} \lbrace m_3^{(IV_2)}, c \rbrace - \lbrace c \rbrace = \lbrace b, c \rbrace - \lbrace c \rbrace \implies m_3^{(IV_2)} = b
 $$
 
 Συνεπώς, $m_2^{(IV_2)}[1] = c[1] = \text{'1'}$
@@ -523,27 +523,27 @@ $$
 Για $byte = 2$: $c'^{(IV_2)}[2] = (00000000)_b$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_3^{(IV_2)}[2] = m_2^{(IV_2)}[2]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $b$ και $c$ στο $2^ο$ byte είναι:
 
 $$
-b[2] \cap c[2] = \{\text{'1'}, \text{'3'}\} \cap \{\text{'1'}, \text{'9'}\} = \{\text{'1'}\}
+b[2] \cap c[2] = \lbrace \text{'1'}, \text{'3'} \rbrace \cap \lbrace \text{'1'}, \text{'9'} \rbrace = \lbrace \text{'1'} \rbrace
 $$
 
-Συνεπώς, $m_2^{(IV_2)}[2] \in b[2] \cap c[2] = \{\text{'1'}\} \implies m_2^{(IV_2)}[2] = \text{'1'}$
+Συνεπώς, $m_2^{(IV_2)}[2] \in b[2] \cap c[2] = \lbrace \text{'1'} \rbrace \implies m_2^{(IV_2)}[2] = \text{'1'}$
 
 Για $byte = 3$: $c^{(IV_2)}[3] = c'^{(IV_2)}[3] = (00000000)_b$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_1^{(IV_2)}[3] = m_2^{(IV_2)}[3] = m_3^{(IV_2)}[3]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $a, b$ και $c$ στο $3^ο$ byte είναι:
 
 $$
-a[3] \cap b[3] \cap c[3] = \{\text{'5'}, \text{'8'}\} \cap \{\text{'5'}, \text{'0'}\} \cap \{\text{'5'}, \text{'9'}\} = \{\text{'5'}\}
+a[3] \cap b[3] \cap c[3] = \lbrace \text{'5'}, \text{'8'} \rbrace \cap \lbrace \text{'5'}, \text{'0'} \rbrace \cap \lbrace \text{'5'}, \text{'9'} \rbrace = \lbrace \text{'5'} \rbrace
 $$
 
-Συνεπώς, $m_2^{(IV_2)}[3] \in a[3] \cap b[3] \cap c[3] = \{\text{'5'}\} \implies m_2^{(IV_2)}[3] = \text{'5'}$
+Συνεπώς, $m_2^{(IV_2)}[3] \in a[3] \cap b[3] \cap c[3] = \lbrace \text{'5'} \rbrace \implies m_2^{(IV_2)}[3] = \text{'5'}$
 
 Για $byte = 4$ και με βάση τα [πιθανά ζεύγη τύπων a και c στο 4ο byte](#4th-byte-a-xor-c) και τα [πιθανά ζεύγη τύπων b και c στο 4ο byte](#4th-byte-b-xor-c):
 
 $$
-c^{(IV_2)}[4] = (00011000)_b \implies m_1^{(IV_2)}[4] \oplus m_2^{(IV_2)}[4] \in \{ a_2[4] \oplus c_1[4], \; a_3[4] \oplus c_2[4] \}
+c^{(IV_2)}[4] = (00011000)_b \implies m_1^{(IV_2)}[4] \oplus m_2^{(IV_2)}[4] \in \lbrace a_2[4] \oplus c_1[4], \; a_3[4] \oplus c_2[4] \rbrace
 $$
 
 $$
-c'^{(IV_2)}[4] = (00011110)_b \implies m_3^{(IV_2)}[4] \oplus m_2^{(IV_2)}[4] \in \{ b_1[4] \oplus c_1[4], \; b_2[4] \oplus c_2[4] \}
+c'^{(IV_2)}[4] = (00011110)_b \implies m_3^{(IV_2)}[4] \oplus m_2^{(IV_2)}[4] \in \lbrace b_1[4] \oplus c_1[4], \; b_2[4] \oplus c_2[4] \rbrace
 $$
 
 Επειδή και οι δύο τιμές $c_1[4] = \text{':'}$ και $c_2[4] = \text{';'}$ ικανοποιούν ταυτόχρονα και τις δύο σχέσεις, προκύπτουν δύο μαθηματικά έγκυρες περιπτώσεις για το $4^ο$ byte:
@@ -555,7 +555,7 @@ $$
 
 Συνεπώς, επιλέγουμε την *Περίπτωση 1*: $m_2^{(IV_2)}[4] = \text{':'}$.
 
-Αφού έχουμε βρει τους χαρακτήρες του $m_2^{(IV_2)}[byte], \; \forall byte \in \{ 1, 2, 3, 4 \}$, συνενώνοντάς τους προκύπτει το πλήρες plaintext μήνυμα $m_2^{(IV_2)}$:
+Αφού έχουμε βρει τους χαρακτήρες του $m_2^{(IV_2)}[byte], \; \forall byte \in \lbrace 1, 2, 3, 4 \rbrace$, συνενώνοντάς τους προκύπτει το πλήρες plaintext μήνυμα $m_2^{(IV_2)}$:
 
 $$
 m_2^{(IV_2)} = m_2^{(IV_2)}[1] \parallel m_2^{(IV_2)}[2] \parallel m_2^{(IV_2)}[3] \parallel m_2^{(IV_2)}[4] = \text{'1'} \parallel \text{'1'} \parallel \text{'5'} \parallel \text{':'} = \text{"115:"}
@@ -622,7 +622,7 @@ $$
 | $m_2^{(IV_2)}$ | `'1'`        | `'1'`        | `'5'`        | `':'`        |
 | $m_3^{(IV_2)}$ | `'6'`        | `'1'`        | `'5'`        | `'$'`        |
 
-> **Σημείωση (Εναλλακτική μαθηματική λύση στο $4^ο$ byte):** Με βάση την *Περίπτωση 2* ( $m_2^{(IV_2)}[4] = \text{';'}$ ), προκύπτουν αντιστοίχως $PRS^{(IV_2)} = \text{"toRt"}$, $m_1^{(IV_2)} = \text{"745#"}$, $m_2^{(IV_2)} = \text{"115;"}$ και $m_3^{(IV_2)} = \text{"615%"}$, τα οποία επίσης ανήκουν στα έγκυρα σύνολα των τύπων $a, c, b$.
+> **Σημείωση (Εναλλακτική μαθηματική λύση στο $4^ο$ byte):** Με βάση την *Περίπτωση 2* ($m_2^{(IV_2)}[4] =$ `';'`), προκύπτουν αντιστοίχως $PRS^{(IV_2)} =$ `"toRt"`, $m_1^{(IV_2)} =$ `"745#"`, $m_2^{(IV_2)} =$ `"115;"` και $m_3^{(IV_2)} =$ `"615%"`, τα οποία επίσης ανήκουν στα έγκυρα σύνολα των τύπων $a, c, b$.
 
 ---
 
@@ -666,28 +666,28 @@ $$
 > [(*Διαφάνειες 24, 26 & 27*)](docs/pdf/Presentation_cryptanalys_hua.pdf)
 
 $$
-c^{(IV_3)}[1] = (00000111)_b = b[1] \oplus c[1] \implies \{m_1^{(IV_3)}, m_2^{(IV_3)}\} = \{b, c\}
+c^{(IV_3)}[1] = (00000111)_b = b[1] \oplus c[1] \implies \lbrace m_1^{(IV_3)}, m_2^{(IV_3)} \rbrace = \lbrace b, c \rbrace
 $$
 
 $$
-c'^{(IV_3)}[1] = (00000110)_b = a[1] \oplus c[1] \implies \{m_3^{(IV_3)}, m_2^{(IV_3)}\} = \{a, c\}
+c'^{(IV_3)}[1] = (00000110)_b = a[1] \oplus c[1] \implies \lbrace m_3^{(IV_3)}, m_2^{(IV_3)} \rbrace = \lbrace a, c \rbrace
 $$
 
 $$
 \begin{cases}
-\{m_1^{(IV_3)}, m_2^{(IV_3)}\} \cap \{m_3^{(IV_3)}, m_2^{(IV_3)}\} = \{ m_2^{(IV_3)} \} \\
-\{b, c\} \cap \{a, c\} = \{ c \}
+\lbrace m_1^{(IV_3)}, m_2^{(IV_3)} \rbrace \cap \lbrace m_3^{(IV_3)}, m_2^{(IV_3)} \rbrace = \lbrace m_2^{(IV_3)} \rbrace \\
+\lbrace b, c \rbrace \cap \lbrace a, c \rbrace = \lbrace c \rbrace
 \end{cases}
 \implies
-\{ m_2^{(IV_3)} \} = \{ c \} \implies m_2^{(IV_3)} = c
+\lbrace m_2^{(IV_3)} \rbrace = \lbrace c \rbrace \implies m_2^{(IV_3)} = c
 $$
 
 $$
-\{m_1^{(IV_3)}, m_2^{(IV_3)}\} = \{b, c\} \overset{- \{c\}}{\implies} \{m_1^{(IV_3)}, m_2^{(IV_3)}\} - \{c\} = \{b, c\} - \{c\} \overset{m_2^{(IV_3)} = c}{\implies} \{m_1^{(IV_3)}, c\} - \{c\} = \{b, c\} - \{c\} \implies m_1^{(IV_3)} = b
+\lbrace m_1^{(IV_3)}, m_2^{(IV_3)} \rbrace = \lbrace b, c \rbrace \overset{- \lbrace c \rbrace}{\implies} \lbrace m_1^{(IV_3)}, m_2^{(IV_3)} \rbrace - \lbrace c \rbrace = \lbrace b, c \rbrace - \lbrace c \rbrace \overset{m_2^{(IV_3)} = c}{\implies} \lbrace m_1^{(IV_3)}, c \rbrace - \lbrace c \rbrace = \lbrace b, c \rbrace - \lbrace c \rbrace \implies m_1^{(IV_3)} = b
 $$
 
 $$
-\{m_3^{(IV_3)}, m_2^{(IV_3)}\} = \{a, c\} \overset{- \{c\}}{\implies} \{m_3^{(IV_3)}, m_2^{(IV_3)}\} - \{c\} = \{a, c\} - \{c\} \overset{m_2^{(IV_3)} = c}{\implies} \{m_3^{(IV_3)}, c\} - \{c\} = \{a, c\} - \{c\} \implies m_3^{(IV_3)} = a
+\lbrace m_3^{(IV_3)}, m_2^{(IV_3)} \rbrace = \lbrace a, c \rbrace \overset{- \lbrace c \rbrace}{\implies} \lbrace m_3^{(IV_3)}, m_2^{(IV_3)} \rbrace - \lbrace c \rbrace = \lbrace a, c \rbrace - \lbrace c \rbrace \overset{m_2^{(IV_3)} = c}{\implies} \lbrace m_3^{(IV_3)}, c \rbrace - \lbrace c \rbrace = \lbrace a, c \rbrace - \lbrace c \rbrace \implies m_3^{(IV_3)} = a
 $$
 
 Συνεπώς, $m_2^{(IV_3)}[1] = c[1] = \text{'1'}$
@@ -710,10 +710,10 @@ $$
 Για $byte = 3$: $c^{(IV_3)}[3] = (00000000)_b$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_1^{(IV_3)}[3] = m_2^{(IV_3)}[3]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $b$ και $c$ στο $3^ο$ byte είναι:
 
 $$
-b[3] \cap c[3] = \{\text{'5'}, \text{'0'}\} \cap \{\text{'5'}, \text{'9'}\} = \{\text{'5'}\}
+b[3] \cap c[3] = \lbrace \text{'5'}, \text{'0'} \rbrace \cap \lbrace \text{'5'}, \text{'9'} \rbrace = \lbrace \text{'5'} \rbrace
 $$
 
-Συνεπώς, $m_2^{(IV_3)}[3] \in b[3] \cap c[3] = \{\text{'5'}\} \implies m_2^{(IV_3)}[3] = \text{'5'}$
+Συνεπώς, $m_2^{(IV_3)}[3] \in b[3] \cap c[3] = \lbrace \text{'5'} \rbrace \implies m_2^{(IV_3)}[3] = \text{'5'}$
 
 Για $byte = 4$ και με βάση τα [πιθανά ζεύγη τύπων a και c στο 4ο byte](#4th-byte-a-xor-c):
 
@@ -730,7 +730,7 @@ m_3^{(IV_3)}[4] \oplus m_2^{(IV_3)}[4] = a_1[4] \oplus c_2[4]
 m_2^{(IV_3)}[4] = c_2[4] \implies m_2^{(IV_3)}[4] = \text{';'}
 $$
 
-Αφού έχουμε βρει τους χαρακτήρες του $m_2^{(IV_3)}[byte], \; \forall byte \in \{ 1, 2, 3, 4 \}$, συνενώνοντάς τους προκύπτει το πλήρες plaintext μήνυμα $m_2^{(IV_3)}$:
+Αφού έχουμε βρει τους χαρακτήρες του $m_2^{(IV_3)}[byte], \; \forall byte \in \lbrace 1, 2, 3, 4 \rbrace$, συνενώνοντάς τους προκύπτει το πλήρες plaintext μήνυμα $m_2^{(IV_3)}$:
 
 $$
 m_2^{(IV_3)} = m_2^{(IV_3)}[1] \parallel m_2^{(IV_3)}[2] \parallel m_2^{(IV_3)}[3] \parallel m_2^{(IV_3)}[4] = \text{'1'} \parallel \text{'9'} \parallel \text{'5'} \parallel \text{';'} = \text{"195;"}
@@ -812,7 +812,7 @@ $$
 | [Initialization Vector 2](#iv2) | `745"` *(τύπος $a$)* | `115:` *(τύπος $c$)* | `615$` *(τύπος $b$)* | `toRu`                 |
 | [Initialization Vector 3](#iv3) | `635%` *(τύπος $b$)* | `195;` *(τύπος $c$)* | `738!` *(τύπος $a$)* | `les*`                 |
 
-> **Υπενθύμιση για το $IV_2$:** Καθαρά αλγεβρικά, στο $4^ο$ byte του $IV_2$ υπάρχει και η δεύτερη έγκυρη λύση $m_1^{(IV_2)} = \text{"745#"}$, $m_2^{(IV_2)} = \text{"115;"}$, $m_3^{(IV_2)} = \text{"615%"}$ με $PRS^{(IV_2)} = \text{"toRt"}$, η οποία απορρίπτεται σημασιολογικά κατά τη σύνθεση του μυστικού μηνύματος.
+> **Υπενθύμιση για το $IV_2$:** Καθαρά αλγεβρικά, στο $4^ο$ byte του $IV_2$ υπάρχει και η δεύτερη έγκυρη λύση $m_1^{(IV_2)} =$ `"745#"`, $m_2^{(IV_2)} =$ `"115;"`, $m_3^{(IV_2)} =$ `"615%"` με $PRS^{(IV_2)} =$ `"toRt"`, η οποία απορρίπτεται σημασιολογικά κατά τη σύνθεση του μυστικού μηνύματος.
 
 Συνενώνοντας κατά σειρά τις τρεις ψευδοτυχαίες ακολουθίες $PRS^{(IV_i)}$ σε μορφή ASCII, αποκαλύπτεται το μυστικό μήνυμα:
 
@@ -821,4 +821,3 @@ PRS = PRS^{(IV_1)} \parallel PRS^{(IV_2)} \parallel PRS^{(IV_3)} = \text{"Cryp"}
 $$
 
 **Μυστικό μήνυμα:** **`CryptoRules*`**
-```[cite: 14]

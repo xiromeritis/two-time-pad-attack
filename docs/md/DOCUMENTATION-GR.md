@@ -389,7 +389,7 @@ $$
 $$
 c_j^{(IV_i)} = m_j^{(IV_i)} \oplus PRS^{(IV_i)} \implies
 \begin{cases}
-\overset{\oplus m_j^{(IV_i)}}{\implies} c_j^{(IV_i)} \oplus m_j^{(IV_i)} = m_j^{(IV_i)} \oplus m_j^{(IV_i)} \oplus PRS^{(IV_i)} \overset{m_j^{(IV_i)} \oplus m_j^{(IV_i)} = 0}{\implies} PRS^{(IV_i)} = c_j^{(IV_i)} \oplus m_j^{(IV_i)} \\[1.5ex]
+\overset{\oplus m_j^{(IV_i)}}{\implies} c_j^{(IV_i)} \oplus m_j^{(IV_i)} = m_j^{(IV_i)} \oplus m_j^{(IV_i)} \oplus PRS^{(IV_i)} \overset{m_j^{(IV_i)} \oplus m_j^{(IV_i)} = 0}{\implies} PRS^{(IV_i)} = c_j^{(IV_i)} \oplus m_j^{(IV_i)} \\
 \overset{\oplus PRS^{(IV_i)}}{\implies} c_j^{(IV_i)} \oplus PRS^{(IV_i)} = m_j^{(IV_i)} \oplus PRS^{(IV_i)} \oplus PRS^{(IV_i)} \overset{PRS^{(IV_i)} \oplus PRS^{(IV_i)} = 0}{\implies} m_j^{(IV_i)} = c_j^{(IV_i)} \oplus PRS^{(IV_i)}
 \end{cases}
 $$

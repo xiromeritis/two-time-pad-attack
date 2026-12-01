@@ -305,11 +305,11 @@ $$
 > [(*Διαφάνειες 24, 26 & 27*)](docs/pdf/Presentation_cryptanalys_hua.pdf)
 
 $$
-c^{(IV_1)}[1] = (00000111)_b = b[1] \oplus c[1] \implies \lbrace m_1^{(IV_1)}, m_2^{(IV_1)} \rbrace = \lbrace b, c \rbrace
+c^{(IV_1)}[1] = (00000111)_2 = b[1] \oplus c[1] \implies \lbrace m_1^{(IV_1)}, m_2^{(IV_1)} \rbrace = \lbrace b, c \rbrace
 $$
 
 $$
-c'^{(IV_1)}[1] = (00000110)_b = a[1] \oplus c[1] \implies \lbrace m_3^{(IV_1)}, m_2^{(IV_1)} \rbrace = \lbrace a, c \rbrace
+c'^{(IV_1)}[1] = (00000110)_2 = a[1] \oplus c[1] \implies \lbrace m_3^{(IV_1)}, m_2^{(IV_1)} \rbrace = \lbrace a, c \rbrace
 $$
 
 $$
@@ -331,7 +331,7 @@ $$
 
 Συνεπώς, $m_2^{(IV_1)}[1] = c[1] = \text{'1'}$
 
-Για $byte = 2$: $c^{(IV_1)}[2] = (00000000)_b$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_1^{(IV_1)}[2] = m_2^{(IV_1)}[2]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $b$ και $c$ στο $2^ο$ byte είναι:
+Για $byte = 2$: $c^{(IV_1)}[2] = (00000000)_2$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_1^{(IV_1)}[2] = m_2^{(IV_1)}[2]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $b$ και $c$ στο $2^ο$ byte είναι:
 
 $$
 b[2] \cap c[2] = \lbrace \text{'1'}, \text{'3'} \rbrace \cap \lbrace \text{'1'}, \text{'9'} \rbrace = \lbrace \text{'1'} \rbrace
@@ -342,7 +342,7 @@ $$
 Για $byte = 3$ και με βάση τα [πιθανά ζεύγη τύπων a και c στο 3ο byte](#3rd-byte-a-xor-c):
 
 $$
-c'^{(IV_1)}[3] = (00001100)_b \implies c'^{(IV_1)}[3] = a_1[3] \oplus c_2[3] \overset{c'^{(IV_1)} = c_3^{(IV_1)} \oplus c_2^{(IV_1)} = m_3^{(IV_1)} \oplus m_2^{(IV_1)}}{\implies} m_3^{(IV_1)}[3] \oplus m_2^{(IV_1)}[3] = a_1[3] \oplus c_2[3]
+c'^{(IV_1)}[3] = (00001100)_2 \implies c'^{(IV_1)}[3] = a_1[3] \oplus c_2[3] \overset{c'^{(IV_1)} = c_3^{(IV_1)} \oplus c_2^{(IV_1)} = m_3^{(IV_1)} \oplus m_2^{(IV_1)}}{\implies} m_3^{(IV_1)}[3] \oplus m_2^{(IV_1)}[3] = a_1[3] \oplus c_2[3]
 $$
 
 $$
@@ -357,7 +357,7 @@ $$
 Για $byte = 4$ και με βάση τα [πιθανά ζεύγη τύπων b και c στο 4ο byte](#4th-byte-b-xor-c):
 
 $$
-c^{(IV_1)}[4] = (00011100)_b \implies c^{(IV_1)}[4] = b_3[4] \oplus c_1[4] \overset{c^{(IV_1)} = c_1^{(IV_1)} \oplus c_2^{(IV_1)} = m_1^{(IV_1)} \oplus m_2^{(IV_1)}}{\implies} m_1^{(IV_1)}[4] \oplus m_2^{(IV_1)}[4] = b_3[4] \oplus c_1[4]
+c^{(IV_1)}[4] = (00011100)_2 \implies c^{(IV_1)}[4] = b_3[4] \oplus c_1[4] \overset{c^{(IV_1)} = c_1^{(IV_1)} \oplus c_2^{(IV_1)} = m_1^{(IV_1)} \oplus m_2^{(IV_1)}}{\implies} m_1^{(IV_1)}[4] \oplus m_2^{(IV_1)}[4] = b_3[4] \oplus c_1[4]
 $$
 
 $$
@@ -376,7 +376,7 @@ m_2^{(IV_1)} = m_2^{(IV_1)}[1] \parallel m_2^{(IV_1)}[2] \parallel m_2^{(IV_1)}[
 $$
 
 $$
-m_2^{(IV_1)} = (00110001\ 00110001\ 00111001\ 00111010)_b
+m_2^{(IV_1)} = (00110001\ 00110001\ 00111001\ 00111010)_2
 $$
 
 ---
@@ -494,11 +494,11 @@ $$
 > [(*Διαφάνειες 24, 26 & 27*)](docs/pdf/Presentation_cryptanalys_hua.pdf)
 
 $$
-c^{(IV_2)}[1] = (00000110)_b = a[1] \oplus c[1] \implies \lbrace m_1^{(IV_2)}, m_2^{(IV_2)} \rbrace = \lbrace a, c \rbrace
+c^{(IV_2)}[1] = (00000110)_2 = a[1] \oplus c[1] \implies \lbrace m_1^{(IV_2)}, m_2^{(IV_2)} \rbrace = \lbrace a, c \rbrace
 $$
 
 $$
-c'^{(IV_2)}[1] = (00000111)_b = b[1] \oplus c[1] \implies \lbrace m_3^{(IV_2)}, m_2^{(IV_2)} \rbrace = \lbrace b, c \rbrace
+c'^{(IV_2)}[1] = (00000111)_2 = b[1] \oplus c[1] \implies \lbrace m_3^{(IV_2)}, m_2^{(IV_2)} \rbrace = \lbrace b, c \rbrace
 $$
 
 $$
@@ -520,7 +520,7 @@ $$
 
 Συνεπώς, $m_2^{(IV_2)}[1] = c[1] = \text{'1'}$
 
-Για $byte = 2$: $c'^{(IV_2)}[2] = (00000000)_b$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_3^{(IV_2)}[2] = m_2^{(IV_2)}[2]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $b$ και $c$ στο $2^ο$ byte είναι:
+Για $byte = 2$: $c'^{(IV_2)}[2] = (00000000)_2$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_3^{(IV_2)}[2] = m_2^{(IV_2)}[2]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $b$ και $c$ στο $2^ο$ byte είναι:
 
 $$
 b[2] \cap c[2] = \lbrace \text{'1'}, \text{'3'} \rbrace \cap \lbrace \text{'1'}, \text{'9'} \rbrace = \lbrace \text{'1'} \rbrace
@@ -528,7 +528,7 @@ $$
 
 Συνεπώς, $m_2^{(IV_2)}[2] \in b[2] \cap c[2] = \lbrace \text{'1'} \rbrace \implies m_2^{(IV_2)}[2] = \text{'1'}$
 
-Για $byte = 3$: $c^{(IV_2)}[3] = c'^{(IV_2)}[3] = (00000000)_b$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_1^{(IV_2)}[3] = m_2^{(IV_2)}[3] = m_3^{(IV_2)}[3]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $a, b$ και $c$ στο $3^ο$ byte είναι:
+Για $byte = 3$: $c^{(IV_2)}[3] = c'^{(IV_2)}[3] = (00000000)_2$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_1^{(IV_2)}[3] = m_2^{(IV_2)}[3] = m_3^{(IV_2)}[3]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $a, b$ και $c$ στο $3^ο$ byte είναι:
 
 $$
 a[3] \cap b[3] \cap c[3] = \lbrace \text{'5'}, \text{'8'} \rbrace \cap \lbrace \text{'5'}, \text{'0'} \rbrace \cap \lbrace \text{'5'}, \text{'9'} \rbrace = \lbrace \text{'5'} \rbrace
@@ -539,17 +539,17 @@ $$
 Για $byte = 4$ και με βάση τα [πιθανά ζεύγη τύπων a και c στο 4ο byte](#4th-byte-a-xor-c) και τα [πιθανά ζεύγη τύπων b και c στο 4ο byte](#4th-byte-b-xor-c):
 
 $$
-c^{(IV_2)}[4] = (00011000)_b \implies m_1^{(IV_2)}[4] \oplus m_2^{(IV_2)}[4] \in \lbrace a_2[4] \oplus c_1[4], \; a_3[4] \oplus c_2[4] \rbrace
+c^{(IV_2)}[4] = (00011000)_2 \implies m_1^{(IV_2)}[4] \oplus m_2^{(IV_2)}[4] \in \lbrace a_2[4] \oplus c_1[4], \; a_3[4] \oplus c_2[4] \rbrace
 $$
 
 $$
-c'^{(IV_2)}[4] = (00011110)_b \implies m_3^{(IV_2)}[4] \oplus m_2^{(IV_2)}[4] \in \lbrace b_1[4] \oplus c_1[4], \; b_2[4] \oplus c_2[4] \rbrace
+c'^{(IV_2)}[4] = (00011110)_2 \implies m_3^{(IV_2)}[4] \oplus m_2^{(IV_2)}[4] \in \lbrace b_1[4] \oplus c_1[4], \; b_2[4] \oplus c_2[4] \rbrace
 $$
 
 Επειδή και οι δύο τιμές $c_1[4] = \text{':'}$ και $c_2[4] = \text{';'}$ ικανοποιούν ταυτόχρονα και τις δύο σχέσεις, προκύπτουν δύο μαθηματικά έγκυρες περιπτώσεις για το $4^ο$ byte:
 
-- **Περίπτωση 1:** $m_2^{(IV_2)}[4] = c_1[4] = \text{':'} \implies PRS^{(IV_2)}[4] = c_2^{(IV_2)}[4] \oplus c_1[4] = (01001111)_b \oplus (00111010)_b = (01110101)_b = \text{'u'}$
-- **Περίπτωση 2:** $m_2^{(IV_2)}[4] = c_2[4] = \text{';'} \implies PRS^{(IV_2)}[4] = c_2^{(IV_2)}[4] \oplus c_2[4] = (01001111)_b \oplus (00111011)_b = (01110100)_b = \text{'t'}$
+- **Περίπτωση 1:** $m_2^{(IV_2)}[4] = c_1[4] = \text{':'} \implies PRS^{(IV_2)}[4] = c_2^{(IV_2)}[4] \oplus c_1[4] = (01001111)_2 \oplus (00111010)_2 = (01110101)_2 = \text{'u'}$
+- **Περίπτωση 2:** $m_2^{(IV_2)}[4] = c_2[4] = \text{';'} \implies PRS^{(IV_2)}[4] = c_2^{(IV_2)}[4] \oplus c_2[4] = (01001111)_2 \oplus (00111011)_2 = (01110100)_2 = \text{'t'}$
 
 Υπολογίζοντας τα τρία πρώτα bytes της ψευδοτυχαίας ακολουθίας $PRS^{(IV_2)}[1..3] = \text{"toR"}$ και συνδυάζοντάς τα με τα $PRS^{(IV_1)} = \text{"Cryp"}$ και $PRS^{(IV_3)} = \text{"les*"}$ (υπολογίζεται στην [επόμενη ενότητα](#iv3-prs)), προκύπτει ότι η **Περίπτωση 1** σχηματίζει τη σημασιολογικά έγκυρη συμβολοσειρά $\text{"Cryp"} \parallel \text{"toRu"} \parallel \text{"les*"} = \text{"CryptoRules*"}$ (έναντι του $\text{"CryptoRtles*"}$ της *Περίπτωσης 2*).
 
@@ -562,7 +562,7 @@ m_2^{(IV_2)} = m_2^{(IV_2)}[1] \parallel m_2^{(IV_2)}[2] \parallel m_2^{(IV_2)}[
 $$
 
 $$
-m_2^{(IV_2)} = (00110001\ 00110001\ 00110101\ 00111010)_b
+m_2^{(IV_2)} = (00110001\ 00110001\ 00110101\ 00111010)_2
 $$
 
 ---
@@ -666,11 +666,11 @@ $$
 > [(*Διαφάνειες 24, 26 & 27*)](docs/pdf/Presentation_cryptanalys_hua.pdf)
 
 $$
-c^{(IV_3)}[1] = (00000111)_b = b[1] \oplus c[1] \implies \lbrace m_1^{(IV_3)}, m_2^{(IV_3)} \rbrace = \lbrace b, c \rbrace
+c^{(IV_3)}[1] = (00000111)_2 = b[1] \oplus c[1] \implies \lbrace m_1^{(IV_3)}, m_2^{(IV_3)} \rbrace = \lbrace b, c \rbrace
 $$
 
 $$
-c'^{(IV_3)}[1] = (00000110)_b = a[1] \oplus c[1] \implies \lbrace m_3^{(IV_3)}, m_2^{(IV_3)} \rbrace = \lbrace a, c \rbrace
+c'^{(IV_3)}[1] = (00000110)_2 = a[1] \oplus c[1] \implies \lbrace m_3^{(IV_3)}, m_2^{(IV_3)} \rbrace = \lbrace a, c \rbrace
 $$
 
 $$
@@ -695,7 +695,7 @@ $$
 Για $byte = 2$ και με βάση τα [πιθανά ζεύγη τύπων b και c στο 2ο byte](#2nd-byte-b-xor-c):
 
 $$
-c^{(IV_3)}[2] = (00001010)_b \implies c^{(IV_3)}[2] = b_2[2] \oplus c_2[2] \overset{c^{(IV_3)} = c_1^{(IV_3)} \oplus c_2^{(IV_3)} = m_1^{(IV_3)} \oplus m_2^{(IV_3)}}{\implies} m_1^{(IV_3)}[2] \oplus m_2^{(IV_3)}[2] = b_2[2] \oplus c_2[2]
+c^{(IV_3)}[2] = (00001010)_2 \implies c^{(IV_3)}[2] = b_2[2] \oplus c_2[2] \overset{c^{(IV_3)} = c_1^{(IV_3)} \oplus c_2^{(IV_3)} = m_1^{(IV_3)} \oplus m_2^{(IV_3)}}{\implies} m_1^{(IV_3)}[2] \oplus m_2^{(IV_3)}[2] = b_2[2] \oplus c_2[2]
 $$
 
 $$
@@ -707,7 +707,7 @@ m_1^{(IV_3)}[2] \oplus m_2^{(IV_3)}[2] = b_2[2] \oplus c_2[2]
 m_2^{(IV_3)}[2] = c_2[2] \implies m_2^{(IV_3)}[2] = \text{'9'}
 $$
 
-Για $byte = 3$: $c^{(IV_3)}[3] = (00000000)_b$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_1^{(IV_3)}[3] = m_2^{(IV_3)}[3]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $b$ και $c$ στο $3^ο$ byte είναι:
+Για $byte = 3$: $c^{(IV_3)}[3] = (00000000)_2$, λόγω [Trivial leakage (Διαφάνεια 23)](docs/pdf/Presentation_cryptanalys_hua.pdf) ισχύει $m_1^{(IV_3)}[3] = m_2^{(IV_3)}[3]$. Ο μοναδικός κοινός χαρακτήρας των τύπων $b$ και $c$ στο $3^ο$ byte είναι:
 
 $$
 b[3] \cap c[3] = \lbrace \text{'5'}, \text{'0'} \rbrace \cap \lbrace \text{'5'}, \text{'9'} \rbrace = \lbrace \text{'5'} \rbrace
@@ -718,7 +718,7 @@ $$
 Για $byte = 4$ και με βάση τα [πιθανά ζεύγη τύπων a και c στο 4ο byte](#4th-byte-a-xor-c):
 
 $$
-c'^{(IV_3)}[4] = (00011010)_b \implies c'^{(IV_3)}[4] = a_1[4] \oplus c_2[4] \overset{c'^{(IV_3)} = c_3^{(IV_3)} \oplus c_2^{(IV_3)} = m_3^{(IV_3)} \oplus m_2^{(IV_3)}}{\implies} m_3^{(IV_3)}[4] \oplus m_2^{(IV_3)}[4] = a_1[4] \oplus c_2[4]
+c'^{(IV_3)}[4] = (00011010)_2 \implies c'^{(IV_3)}[4] = a_1[4] \oplus c_2[4] \overset{c'^{(IV_3)} = c_3^{(IV_3)} \oplus c_2^{(IV_3)} = m_3^{(IV_3)} \oplus m_2^{(IV_3)}}{\implies} m_3^{(IV_3)}[4] \oplus m_2^{(IV_3)}[4] = a_1[4] \oplus c_2[4]
 $$
 
 $$
@@ -737,7 +737,7 @@ m_2^{(IV_3)} = m_2^{(IV_3)}[1] \parallel m_2^{(IV_3)}[2] \parallel m_2^{(IV_3)}[
 $$
 
 $$
-m_2^{(IV_3)} = (00110001\ 00111001\ 00110101\ 00111011)_b
+m_2^{(IV_3)} = (00110001\ 00111001\ 00110101\ 00111011)_2
 $$
 
 ---

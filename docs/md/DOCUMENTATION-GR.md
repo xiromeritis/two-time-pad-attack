@@ -24,6 +24,7 @@
    - [2. Εύρεση του 2ου plaintext (byte-προς-byte)](#iv3-m2)
    - [3. Ανάκτηση PRS & αποκρυπτογράφηση του 1ου και του 3ου plaintext](#iv3-prs)
 8. [Συνοπτικά αποτελέσματα & αποκάλυψη του μυστικού μηνύματος](#secret-message)
+9. [Υλοποίηση & αρχιτεκτονική πηγαίου κώδικα](#implementation)
 
 <a id="data"></a>
 ## Δεδομένα
@@ -821,3 +822,64 @@ PRS = PRS^{(IV_1)} \parallel PRS^{(IV_2)} \parallel PRS^{(IV_3)} = \text{"Cryp"}
 $$
 
 **Μυστικό μήνυμα:** **`CryptoRules*`**
+
+---
+
+<a id="implementation"></a>
+## Υλοποίηση & αντιστοίχιση με τον πηγαίο κώδικα
+
+Η αλγεβρική μεθοδολογία της παρούσας αναφοράς υλοποιήθηκε σε **Python 3** (αποκλειστικά με τη standard library), διαχωρίζοντας την επικύρωση των δεδομένων (`src/parser.py`) από την κρυπταναλυτική επίλυση (`src/decipher.py`). Οδηγίες εγκατάστασης, δομής του project και εκτέλεσης παρατίθενται στο αρχείο `README.md`.
+
+### 1. Αναπαράσταση δεδομένων (`src/parser.py`)
+
+Η συνάρτηση `dataparse()` επικυρώνει το αρχείο JSON και μετατρέπει τις δυαδικές συμβολοσειρές (`_parse_bin_bytes()`) σε αμετάβλητες δομές (`dataclasses`) που αντιστοιχούν στους πίνακες της ενότητας [Δεδομένα](#data):
+
+```python
+@dataclass(frozen=True)
+class MsgType:
+    label: str
+    positions: list[bytes]  # Επιτρεπτά ASCII bytes ανά θέση p
+
+@dataclass(frozen=True)
+class IV:
+    index: int
+    ciphers: list[bytes]    # Λίστα των ciphertexts c_j^(IV_i)
+```
+
+### 2. Απαλοιφή keystream — υπολογισμός $c^{(IV_i)}, c'^{(IV_i)}$ (`src/decipher.py`)
+
+Στη συνάρτηση `_solve_iv_group()`, επιλέγεται ως κοινό ciphertext αναφοράς (`cpiv`) το $c_2^{(IV_i)}$ (όταν υπάρχουν $\ge 3$ ciphertexts, όπως στα $IV_1, IV_2, IV_3$, ή το $c_1^{(IV_i)}$ αν υπάρχουν μόνο 2) και υπολογίζονται οι διαφορές XOR με τα υπόλοιπα ciphertexts, απαλείφοντας το κοινό $PRS^{(IV_i)}$ (όπως στα [Βήματα 1 των IV1–IV3](#iv1-c)):
+
+```python
+diffs[j] = bytes(cj[p] ^ cpiv[p] for p in range(common_len))
+```
+
+### 3. Εύρεση του $m_2^{(IV_i)}$ μέσω Τομής Συνόλων (`src/decipher.py`)
+
+Για κάθε πιθανή ανάθεση τύπων μηνυμάτων, η `_solve_iv_group()` προσδιορίζει τους έγκυρους χαρακτήρες κάθε θέσης $p$ του $m_2^{(IV_i)}$ τέμνοντας το σύνολο επιτρεπτών χαρακτήρων του (`mt_piv`) με τους μετασχηματισμένους χαρακτήρες των υπόλοιπων μηνυμάτων ($b \oplus \Delta_p$):
+
+```python
+candidates = set(mt_piv.positions[p])
+for j, diff in diffs.items():
+    if p < len(diff):
+        other_allowed = assignment[j].positions[p]
+        candidates &= {b ^ diff[p] for b in other_allowed}
+```
+
+Με αυτή τη διατύπωση:
+- Εντοπίζονται αυτόματα οι περιπτώσεις *trivial leakage* όταν `diff[p] == 0` (αφού $b \oplus 0 = b$, οπότε η τομή περιορίζεται στους κοινούς χαρακτήρες των τύπων).
+- Διατηρούνται όλες οι μαθηματικά έγκυρες λύσεις όταν απομένουν πολλαπλοί υποψήφιοι χαρακτήρες, όπως τα `':'` και `';'` στο $4^ο$ byte του [$IV_2$](#iv2-m2).
+
+### 4. Ανάκτηση $PRS^{(IV_i)}$, αποκρυπτογράφηση & συνένωση (`src/decipher.py`)
+
+Για κάθε έγκυρο $m_2^{(IV_i)}$ (`mpiv`), ανακτάται η ψευδοτυχαία ακολουθία $PRS^{(IV_i)} = c_2^{(IV_i)} \oplus m_2^{(IV_i)}$ και αποκρυπτογραφούνται όλα τα $m_j^{(IV_i)}$ της ομάδας:
+
+```python
+prs = bytes(cpiv[p] ^ mpiv[p] for p in range(len(cpiv)))
+plains = [
+    bytes(ct[p] ^ prs[p] for p in range(len(ct)))
+    for ct in grp.ciphers
+]
+```
+
+Τέλος, η `decipher_dataset()` παράγει όλους τους συνδυασμούς των ανακτηθέντων τμημάτων (`itertools.product`) και τα συνενώνει (`secret = b"".join(sol.prs for sol in combo)`), αναδεικνύοντας τόσο την κύρια λύση `"CryptoRules*"` όσο και την εναλλακτική `"CryptoRtles*"` (ενότητα [Συνοπτικά αποτελέσματα](#secret-message)).

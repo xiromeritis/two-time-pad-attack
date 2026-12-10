@@ -317,9 +317,10 @@ def _solve_iv_group(ds: IVDataset, grp: IVGroup) -> list[IVSolution]:
         for piv_tuple in itertools.product(*valid_piv_bytes):
             mpiv = bytes(piv_tuple)
             piv_ascii = bytes_to_ascii(mpiv)
+            quoted_piv = f'"{piv_ascii}"'
             piv_label = (
                 f"Deduced {style(f'm{piv_num}^({iv_tag})', STYLE_CYAN)} = "
-                f"{style(f'\"{piv_ascii}\"', STYLE_CYAN)} ({len(mpiv)}B)"
+                f"{style(quoted_piv, STYLE_CYAN)} ({len(mpiv)}B)"
             )
             print_aligned_bytes("      ", piv_label, mpiv, show_ascii=True, value_style=STYLE_CYAN)
 
@@ -408,9 +409,10 @@ def decipher_dataset(ds: IVDataset) -> list[list[IVSolution]]:
         secret = b"".join(sol.prs for sol in combo)
         secret_ascii = bytes_to_ascii(secret)
         parts = " ∥ ".join(style(f'"{bytes_to_ascii(sol.prs)}"', STYLE_GREEN) for sol in combo)
+        quoted_secret = f'"{secret_ascii}"'
         print(
             f"  Candidate #{idx}: PRS = {prs_chain} = {parts} = "
-            f"{style(f'\"{secret_ascii}\"', STYLE_GREEN)}\n"
+            f"{style(quoted_secret, STYLE_GREEN)}\n"
         )
         print_aligned_bytes(
             "    ",
